@@ -11,7 +11,7 @@
 
 <script setup lang="ts">
 import BannerHome from '@/components/home/BannerHome.vue'
-import LatestRecipes from '@/components/recipes/LatestRecipes.vue'
+import LatestRecipes from '@/modules/recipes/components/LatestRecipes.vue'
 </script>
 
 <style scoped></style>

@@ -1,7 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
-import RecipeView from '../views/RecipeView.vue'
-import RecipesCategoryView from '../views/RecipesCategoryView.vue'
+const RecipeView = () => import('@/modules/recipes/views/RecipeView.vue')
+const RecipesCategoryView = () => import('@/modules/recipes/views/RecipesCategoryView.vue')
 import AuthView from '../views/AuthView.vue'
 import AuthLogin from '@/components/auth/AuthLogin.vue'
 import AuthRegister from '@/components/auth/AuthRegister.vue'

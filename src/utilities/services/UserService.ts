@@ -1,12 +1,12 @@
 import { User } from '@/types/User'
-import { Recipe } from '@/types/Recipe'
+import { Recipe } from '@/modules/recipes/types'
 import { getFakeUser } from '@/mocks/user.mock'
 import { getFakeRecipes } from '@/mocks/recipe.mock'
 
 const user = {
-  username: 'John',
+  username: 'ana',
   email: 'xyz@g.com',
-  password: 'Doe1',
+  password: 'Ana123',
 }
 
 export const userLogin = async (username: string, password: string): Promise<User> => {

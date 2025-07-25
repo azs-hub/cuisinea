@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
-import TagRecipe from '@/components/recipes/TagRecipe.vue'
-import { RecipeCategory } from '@/types/Recipe'
+import TagRecipe from '@/modules/recipes/components/TagRecipe.vue'
+import { RecipeCategory } from '@/modules/recipes/types'
 import { getFakeTags } from '@/mocks/recipe.mock'
 import { router } from './mock-router'
 

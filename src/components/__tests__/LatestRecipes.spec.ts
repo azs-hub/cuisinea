@@ -1,11 +1,11 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { mount } from '@vue/test-utils'
-import LatestRecipes from '@/components/recipes/LatestRecipes.vue'
+import LatestRecipes from '@/modules/recipes/components/LatestRecipes.vue'
 import { router } from './mock-router'
-import { Layout, RecipeCategory } from '@/types/Recipe'
+import { Layout, RecipeCategory } from '@/modules/recipes/types'
 import { setActivePinia, createPinia } from 'pinia'
 import { createTestingPinia } from '@pinia/testing'
-import { useRecipesStore } from '@/stores/recipes'
+import { useRecipesStore } from '@/modules/recipes/store'
 import { getFakeAllCategoriesRecipes, getFakeRecipes } from '@/mocks/recipe.mock'
 
 const recipesCategories: RecipeCategory[] = getFakeAllCategoriesRecipes()

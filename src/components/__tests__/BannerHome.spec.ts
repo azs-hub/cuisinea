@@ -1,16 +1,16 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import BannerHome from '@/components/home/BannerHome.vue'
-import { RecipeCategory } from '@/types/Recipe'
+import { RecipeCategory } from '@/modules/recipes/types'
 import { getFakeAllCategoriesRecipes } from '@/mocks/recipe.mock'
 import { router } from './mock-router'
 import { setActivePinia, createPinia } from 'pinia'
 import { createTestingPinia } from '@pinia/testing'
-import { useRecipesStore } from '@/stores/recipes'
+import { useRecipesStore } from '@/modules/recipes/store'
 
 const recipesCategories: RecipeCategory[] = getFakeAllCategoriesRecipes()
 
-vi.mock('@/utilities/services/RecipeService', () => ({
+vi.mock('@/modules/recipes/api', () => ({
   getAllRecipeCategories: () => recipesCategories,
 }))
 

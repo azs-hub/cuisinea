@@ -1,7 +1,7 @@
 import { faker } from '@faker-js/faker'
 import { simpleFaker } from '@faker-js/faker'
-import type { RecipeCategory, Recipe, Ingredient } from '@/types/Recipe'
-import { RecipeLevel, IngredientUnit } from '@/types/Recipe'
+import type { RecipeCategory, Recipe, Ingredient } from '@/modules/recipes/types'
+import { RecipeLevel, IngredientUnit } from '@/modules/recipes/types'
 
 const categories: RecipeCategory[] = [
   {

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
-import RecipeList from '@/components/recipes/RecipeList.vue'
-import { Recipe } from '@/types/Recipe'
+import RecipeList from '@/modules/recipes/components/RecipeList.vue'
+import { Recipe } from '@/modules/recipes/types'
 import { getFakeRecipes } from '@/mocks/recipe.mock'
 import { router } from './mock-router'
 

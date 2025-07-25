@@ -1,14 +1,14 @@
 import { vi, describe, it, expect, beforeEach } from 'vitest'
 import { mount } from '@vue/test-utils'
-import RecipeView from '@/views/RecipeView.vue'
+import RecipeView from '@/modules/recipes/views/RecipeView.vue'
 import { router } from './mock-router'
 import { getFakeRecipe, getFakeRecipes } from '@/mocks/recipe.mock'
-// import * as apiRecipeService from '@/utilities/services/RecipeService'
+// import * as apiRecipeService from '@/modules/recipes/api'
 
 import { setActivePinia, createPinia } from 'pinia'
 // import { useCounterStore } from '../src/stores/counter'
 
-vi.mock('@/utilities/services/RecipeService', () => ({
+vi.mock('@/modules/recipes/api', () => ({
   getRecipe: () => getFakeRecipe('uuid'),
   getLatestRecipes: () => getFakeRecipes(5),
 }))

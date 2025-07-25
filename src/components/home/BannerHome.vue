@@ -38,8 +38,8 @@ import IconTomato from '@/components/home/IconTomato.vue'
 import IconCabbage from '@/components/home/IconCabbage.vue'
 import IconCarrot from '@/components/home/IconCarrot.vue'
 import IconLine from '@/components/home/IconLine.vue'
-import type { RecipeCategory } from '@/types/Recipe'
-import { useRecipesStore } from '@/stores/recipes'
+import type { RecipeCategory } from '@/modules/recipes/types'
+import { useRecipesStore } from '@/modules/recipes/store'
 
 /*
   Store
