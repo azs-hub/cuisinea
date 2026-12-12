@@ -10,12 +10,10 @@
     >
       <RouterLink
         :to="{ name: 'recipesCategory', params: { categoryId: tag.id } }"
+        class="recipe-tags__link"
         data-testid="recipe-tags-link"
       >
-        <PvTag
-          :value="tag.label"
-          severity="secondary"
-        ></PvTag>
+        <AppChip>{{ tag.label }}</AppChip>
       </RouterLink>
     </li>
   </ul>
@@ -23,6 +21,7 @@
 
 <script setup lang="ts">
 import type { RecipeCategory } from '../types'
+import AppChip from '@/components/shared/AppChip.vue'
 
 defineProps<{
   tags: RecipeCategory[]
@@ -31,9 +30,10 @@ defineProps<{
 
 <style scoped lang="scss">
 .recipe-tags {
-  @apply capitalize my-6 pb-3;
-  &__tag {
-    @apply inline-block mr-2;
+  @apply flex flex-wrap gap-2 capitalize;
+
+  &__link {
+    @apply no-underline;
   }
 }
 </style>

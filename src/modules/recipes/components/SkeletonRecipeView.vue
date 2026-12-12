@@ -1,110 +1,100 @@
 <template>
   <div
-    class="recipe"
+    class="recipe-skeleton"
     data-testid="recipe-view-skeleton"
   >
-    <div class="flex flex-col items-center">
-      <PvSkeleton
-        width="20rem"
-        height="2rem"
-        class="recipe__title"
-      />
-      <PvSkeleton
-        width="40rem"
-        height="6rem"
-        class="recipe__short-description"
-      />
-      <div class="flex">
-        <PvSkeleton
-          width="4rem"
-          height="2rem"
-          class="mr-5"
-        />
-        <PvSkeleton
-          width="4rem"
-          height="2rem"
-          class="mr-5"
-        />
-        <PvSkeleton
-          width="4rem"
-          height="2rem"
-        />
-      </div>
-    </div>
-
-    <div class="recipe-card">
-      <div class="mb-4">
-        <PvSkeleton
-          width="100%"
-          height="20rem"
-        />
-      </div>
-      <div class="recipe-card__primary">
-        <PvSkeleton
-          width="10rem"
-          height="4rem"
-        />
-        <PvSkeleton
-          width="10rem"
-          height="4rem"
-        />
-        <PvSkeleton
-          width="10rem"
-          height="4rem"
-        />
-      </div>
-
-      <h3 class="recipe-card__title">Ingredients</h3>
-      <div class="flex justify-between">
-        <PvSkeleton
-          width="16rem"
-          height="13rem"
-        /><PvSkeleton
-          width="16rem"
-          height="13rem"
-        /><PvSkeleton
-          width="16rem"
-          height="13rem"
-        />
-      </div>
-
-      <h3 class="recipe-card__title">Steps</h3>
-
-      <div class="my-4">
-        <PvSkeleton
-          width="8rem"
-          height="2rem"
-          class="mb-4"
-        />
-        <PvSkeleton
-          width="100%"
-          height="6rem"
-        />
-      </div>
-      <div class="my-4">
-        <PvSkeleton
-          width="8rem"
-          height="2rem"
-          class="mb-4"
-        />
-        <PvSkeleton
-          width="100%"
-          height="6rem"
-        />
-      </div>
-
-      <hr />
-      <h3 class="recipe-card__title">
-        <i class="pi pi-sparkle"></i>
-        Note from the author
-      </h3>
-
+    <PvSkeleton
+      width="14rem"
+      height="1rem"
+      class="recipe-skeleton__breadcrumb"
+    />
+    <div class="recipe-skeleton__hero">
       <PvSkeleton
         width="100%"
-        height="4rem"
+        height="100%"
+        class="recipe-skeleton__photo"
       />
+      <div class="recipe-skeleton__summary">
+        <PvSkeleton
+          width="8rem"
+          height="2rem"
+          borderRadius="999px"
+        />
+        <PvSkeleton
+          width="80%"
+          height="3rem"
+        />
+        <PvSkeleton
+          width="100%"
+          height="4rem"
+        />
+        <PvSkeleton
+          width="100%"
+          height="9rem"
+          borderRadius="20px"
+        />
+        <div class="recipe-skeleton__actions">
+          <PvSkeleton
+            width="12rem"
+            height="44px"
+            borderRadius="999px"
+          />
+          <PvSkeleton
+            width="9rem"
+            height="44px"
+            borderRadius="999px"
+          />
+        </div>
+      </div>
+    </div>
+    <div class="recipe-skeleton__body">
+      <PvSkeleton
+        width="100%"
+        height="20rem"
+        borderRadius="24px"
+      />
+      <div class="recipe-skeleton__steps">
+        <PvSkeleton
+          v-for="n in 3"
+          :key="n"
+          width="100%"
+          height="5rem"
+        />
+      </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts"></script>
+
+<style scoped lang="scss">
+.recipe-skeleton {
+  &__breadcrumb {
+    @apply mb-6;
+  }
+
+  &__hero {
+    @apply grid gap-6 sm:gap-8 lg:grid-cols-2 lg:gap-12;
+  }
+
+  &__photo {
+    @apply aspect-[4/3] rounded-panel;
+  }
+
+  &__summary {
+    @apply flex flex-col gap-4;
+  }
+
+  &__actions {
+    @apply flex gap-3;
+  }
+
+  &__body {
+    @apply grid gap-6 mt-10 lg:grid-cols-[360px_1fr] lg:gap-12;
+  }
+
+  &__steps {
+    @apply flex flex-col gap-6;
+  }
+}
+</style>

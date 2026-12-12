@@ -1,3 +1,39 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/*
+  Cuisinea v2: page basics
+*/
+@layer base {
+  body {
+    @apply bg-cream text-ink font-sans text-base leading-normal antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+  }
+
+  a {
+    @apply text-cuisinea-700;
+  }
+
+  a:hover {
+    @apply text-cuisinea-800;
+  }
+
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-cuisinea-600;
+  }
+}
+
+/*
+  Cuisinea v2: shared layout helpers
+*/
+@layer components {
+  .page-container {
+    @apply mx-auto w-full max-w-page px-4 sm:px-8;
+  }
+}

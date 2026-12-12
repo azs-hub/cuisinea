@@ -1,9 +1,9 @@
 <template>
-  <div
+  <section
     class="latest-recipes"
     data-testid="latest-recipes"
   >
-    <div class="mb-5">
+    <div class="latest-recipes__header">
       <h2
         v-if="!recipesStore.isCategorySelected"
         class="latest-recipes__title"
@@ -19,41 +19,51 @@
         <PvChip
           :label="recipesStore.getSelectedCategory.label"
           @remove="recipesStore.setSelectedCategory({} as RecipeCategory)"
+          class="latest-recipes__chip"
           removable
       /></div>
-
-      <div
-        v-if="recipesStore.isLatestRecipesAvailable"
-        data-testid="latest-recipes-list"
+      <RouterLink
+        :to="{ name: 'recipes' }"
+        class="latest-recipes__see-all"
+        >See all recipes →</RouterLink
       >
-        <component
-          :is="getLayoutComponent"
-          v-bind:recipes="recipesStore.getLatestRecipesByCategory"
-          :data-ref="layout"
-          data-testid="latest-recipes-list-layout-component"
-        >
-        </component>
-      </div>
-      <PvPanel v-else>
-        <p data-testid="latest-recipes-no-recipes">{{ noRecipesAvailableLabel }}</p>
-
-        <RouterLink
-          v-if="recipesStore.getSelectedCategory?.id"
-          :to="{
-            name: 'recipesCategory',
-            params: { categoryId: recipesStore.getSelectedCategory?.id },
-          }"
-          class="btn btn-primary"
-          data-testid="latest-recipes-category-page-btn"
-        >
-          <PvButton
-            :label="noRecipesAvailableButtonLabel"
-            link
-          />
-        </RouterLink>
-      </PvPanel>
     </div>
-  </div>
+
+    <div
+      v-if="recipesStore.isLatestRecipesAvailable"
+      data-testid="latest-recipes-list"
+    >
+      <component
+        :is="getLayoutComponent"
+        v-bind:recipes="recipesStore.getLatestRecipesByCategory"
+        :columns="layout === Layout.carousel ? undefined : 4"
+        :data-ref="layout"
+        data-testid="latest-recipes-list-layout-component"
+      >
+      </component>
+    </div>
+    <div
+      v-else
+      class="latest-recipes__empty"
+    >
+      <p data-testid="latest-recipes-no-recipes">{{ noRecipesAvailableLabel }}</p>
+
+      <RouterLink
+        v-if="recipesStore.getSelectedCategory?.id"
+        :to="{
+          name: 'recipesCategory',
+          params: { categoryId: recipesStore.getSelectedCategory?.id },
+        }"
+        class="btn btn-primary"
+        data-testid="latest-recipes-category-page-btn"
+      >
+        <PvButton
+          :label="noRecipesAvailableButtonLabel"
+          link
+        />
+      </RouterLink>
+    </div>
+  </section>
 </template>
 
 <script setup lang="ts">
@@ -107,19 +117,28 @@ onMounted(async () => {
 
 <style scoped lang="scss">
 .latest-recipes {
-  &__title {
-    @apply relative uppercase mb-9 tracking-wider text-red-800 font-semibold inline-flex items-center;
+  &__header {
+    @apply flex flex-wrap items-baseline justify-between gap-4 mb-6 sm:mb-7;
+  }
 
-    &::before {
-      @apply absolute left-0 bg-red-800;
-      bottom: -8px;
-      content: '';
-      height: 2px;
-      width: 60px;
+  &__title {
+    @apply inline-flex flex-wrap items-center gap-3 font-display font-bold text-[28px] sm:text-4xl tracking-[-0.01em];
+
+    h2 {
+      @apply font-bold;
     }
-    .p-chip {
-      @apply my-0 ml-4 p-2 text-red-800 text-sm;
-    }
+  }
+
+  &__chip {
+    @apply bg-cuisinea-100 text-cuisinea-700 text-sm font-semibold rounded-full;
+  }
+
+  &__see-all {
+    @apply font-semibold text-[15px];
+  }
+
+  &__empty {
+    @apply p-6 rounded-card bg-white border border-solid border-line text-muted;
   }
 }
 </style>

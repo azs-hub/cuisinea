@@ -1,5 +1,5 @@
 <template>
-  <div class="container mx-auto mt-10 login">
+  <div class="account">
     <div>
       <HeaderTitle title="My account" />
 
@@ -93,3 +93,9 @@ const onFormSubmit = async ({ values, valid }: { values: FormValues; valid: bool
   }
 }
 </script>
+
+<style scoped lang="scss">
+.account {
+  @apply w-full;
+}
+</style>

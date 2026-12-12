@@ -1,9 +1,9 @@
 <template>
-  <div class="container mx-auto mt-10 login">
+  <div class="login">
     <div>
       <HeaderTitle
-        title="Login"
-        description="We are happy to see you again"
+        title="Welcome back"
+        description="Log in to find your saved recipes and favourites."
       />
     </div>
 
@@ -21,7 +21,13 @@
           initialValue=""
           class="login-form--field"
         >
+          <label
+            class="login-form__label"
+            for="login-username"
+            >Username</label
+          >
           <PvInputText
+            id="login-username"
             type="text"
             placeholder="Username"
           />
@@ -39,7 +45,16 @@
           initialValue=""
           class="login-form--field"
         >
+          <div class="login-form__label-row">
+            <label
+              class="login-form__label"
+              for="login-password"
+              >Password</label
+            >
+            <RouterLink :to="{ name: 'forgotten-password' }">Forgot password?</RouterLink>
+          </div>
           <PvPassword
+            input-id="login-password"
             placeholder="Password"
             :feedback="false"
             toggleMask
@@ -68,20 +83,14 @@
           label="Log In"
         />
       </PvForm>
-      <div class="login-register">
-        <p>or</p>
+      <p class="login-register">
+        New to Cuisinea?
         <RouterLink
           :to="{ name: 'register' }"
           data-testid="login-register-btn"
+          >Create an account</RouterLink
         >
-          <PvButton label="Register"
-        /></RouterLink>
-      </div>
-
-      <!-- Forgot Password Link -->
-      <div class="login-forgot-password">
-        <router-link to="/user/forgotten-password"> Forgot Password? </router-link>
-      </div>
+      </p>
     </div>
   </div>
 </template>
@@ -155,17 +164,47 @@ const onFormSubmit = async ({ values, valid }: { values: FormValues; valid: bool
 <style scoped lang="scss">
 .login {
   &-form {
-    @apply flex flex-col gap-4 w-full;
+    @apply flex flex-col gap-5 w-full;
 
     &--field {
-      @apply flex flex-col gap-1;
+      @apply flex flex-col gap-2;
+    }
+
+    &__label-row {
+      @apply flex items-baseline justify-between gap-4;
+    }
+
+    &__label {
+      @apply text-sm font-semibold text-ink;
+    }
+
+    :deep(.p-inputtext) {
+      @apply w-full h-12 px-4 rounded-field border border-solid border-line-field bg-white text-ink text-base shadow-none;
+
+      &:enabled:focus {
+        @apply border-cuisinea-600 ring-2 ring-cuisinea-100;
+      }
+    }
+
+    :deep(.p-password) {
+      @apply w-full;
+    }
+
+    :deep(.p-button[type='submit']) {
+      @apply w-full h-[52px] mt-2 rounded-full border-0 bg-cuisinea-600 text-white text-base font-semibold;
+
+      &:enabled:hover {
+        @apply bg-cuisinea-700;
+      }
     }
   }
+
   &-register {
-    @apply flex flex-col items-center gap-2 mt-4;
-  }
-  &-forgot-password {
-    @apply text-center mt-5 underline;
+    @apply mt-6 text-center text-muted;
+
+    a {
+      @apply font-semibold;
+    }
   }
 }
 </style>

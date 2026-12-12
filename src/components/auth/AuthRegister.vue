@@ -1,9 +1,9 @@
 <template>
-  <div class="container mx-auto mt-10 register">
+  <div class="register">
     <div>
       <HeaderTitle
-        title="Register"
-        description="Join the Cuisinea community"
+        title="Create your account"
+        description="Save the recipes you love and keep your own."
       />
     </div>
 
@@ -95,19 +95,7 @@ const onFormSubmit = async ({ values, valid }: { values: FormValues; valid: bool
 </script>
 
 <style scoped lang="scss">
-.login {
-  &-form {
-    @apply flex flex-col gap-4 w-full;
-
-    &--field {
-      @apply flex flex-col gap-1;
-    }
-  }
-  &-register {
-    @apply flex flex-col items-center gap-2 mt-4;
-  }
-  &-forgot-password {
-    @apply text-center mt-5 underline;
-  }
+.register {
+  @apply w-full;
 }
 </style>

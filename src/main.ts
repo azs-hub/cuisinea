@@ -49,6 +49,25 @@ const MyPreset = definePreset(Lara, {
       900: '#592a37',
       950: '#3e1923',
     },
+    // Cuisinea v2: buttons and links use primary 600 (#b05270)
+    colorScheme: {
+      light: {
+        primary: {
+          color: '{primary.600}',
+          contrastColor: '#ffffff',
+          hoverColor: '{primary.700}',
+          activeColor: '{primary.800}',
+        },
+      },
+    },
+  },
+  // Cuisinea v2: pill buttons
+  components: {
+    button: {
+      root: {
+        borderRadius: '999px',
+      },
+    },
   },
 })
 

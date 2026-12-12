@@ -4,29 +4,11 @@
     :numVisible="3"
     :numScroll="3"
     :responsiveOptions="responsiveOptions"
+    class="carousel-recipes"
   >
     <template #item="slotProps">
-      <div class="border border-surface-200 dark:border-surface-700 rounded m-2 p-4">
-        <div class="mb-4">
-          <div class="relative mx-auto">
-            <img
-              :src="slotProps.data.image"
-              :alt="slotProps.data.name"
-              class="w-full rounded"
-            />
-          </div>
-        </div>
-        <div class="mb-4 font-medium">{{ slotProps.data.name }}</div>
-        <div class="flex justify-between items-center">
-          <RouterLink
-            :to="{ name: 'recipe', params: { id: slotProps.data.id } }"
-            data-testid="card-recipe-btn-link"
-          >
-            <PvButton
-              label="MAKE IT"
-              link
-          /></RouterLink>
-        </div>
+      <div class="carousel-recipes__item">
+        <CardRecipe :recipe="slotProps.data" />
       </div>
     </template>
   </PvCarousel>
@@ -35,6 +17,7 @@
 <script setup lang="ts">
 import type { Recipe } from '../types'
 import { ref } from 'vue'
+import CardRecipe from './CardRecipe.vue'
 
 defineProps<{
   recipes: Recipe[]
@@ -63,3 +46,15 @@ const responsiveOptions = ref([
   },
 ])
 </script>
+
+<style scoped lang="scss">
+.carousel-recipes {
+  &__item {
+    @apply h-full p-2;
+  }
+
+  :deep(.p-carousel-indicator-button) {
+    @apply rounded-full;
+  }
+}
+</style>

@@ -23,13 +23,13 @@ defineProps<{
 
 <style scoped lang="scss">
 .header-title {
-  @apply justify-center;
+  @apply mb-8;
 
   &__title {
-    @apply uppercase text-red-700 mb-5 text-4xl font-semibold text-center tracking-wider;
+    @apply font-display font-bold text-[32px] sm:text-4xl leading-tight tracking-[-0.02em] text-ink mb-2;
   }
   &__description {
-    @apply text-lg font-semibold text-center tracking-wider mb-7;
+    @apply text-base text-muted;
   }
 }
 </style>
