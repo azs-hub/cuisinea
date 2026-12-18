@@ -15,8 +15,7 @@ const initialState: State = {
   categories: [] as RecipeCategory[],
 }
 
-export const useRecipesStore = defineStore({
-  id: 'RecipesStore',
+export const useRecipesStore = defineStore('RecipesStore', {
   state: () => initialState,
   actions: {
     async fetchLatestRecipes(listLength: number = 5): Promise<void> {

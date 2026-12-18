@@ -1,4 +1,4 @@
-import { vi, describe, it, expect, beforeEach } from 'vitest'
+import { jest, describe, it, expect, beforeEach } from '@jest/globals'
 import { mount } from '@vue/test-utils'
 import HomeView from '@/views/HomeView.vue'
 import { router } from './mock-router'
@@ -11,13 +11,13 @@ import { setActivePinia, createPinia } from 'pinia'
 // mockRecipes[0].tags[0].label = 'Test'
 // const category: RecipeCategory = { id: 'test', label: 'Test' }
 
-// vi.mock('@/utilities/services/RecipeService', () => ({
+// jest.mock('@/utilities/services/RecipeService', () => ({
 //   getLatestRecipes: () => mockRecipes,
 // }))
 
 describe('HomeView', () => {
   beforeEach(async () => {
-    vi.resetAllMocks()
+    jest.resetAllMocks()
     setActivePinia(createPinia())
   })
 

@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from 'vitest'
+import { describe, it, expect, jest } from '@jest/globals'
 import { mount } from '@vue/test-utils'
 import TagRecipe from '@/modules/recipes/components/TagRecipe.vue'
 import { RecipeCategory } from '@/modules/recipes/types'
@@ -26,7 +26,7 @@ describe('CardRecipe', () => {
 
   it('Redirect to the category recipes page', () => {
     const wrapper = mount(TagRecipe, mockGlobalOptions())
-    const push = vi.spyOn(router, 'push')
+    const push = jest.spyOn(router, 'push')
     const link = wrapper.find('[data-testid="recipe-tags-link"]')
 
     expect(link.exists()).toBeTruthy()

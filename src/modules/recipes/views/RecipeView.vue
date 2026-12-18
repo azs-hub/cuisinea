@@ -136,7 +136,7 @@ const fetchRecipe = async (idParam: string | string[]) => {
   try {
     recipe.value = await getRecipe(id)
   } catch (err) {
-    console.error('Error fetching data:', err.message)
+    console.error('Error fetching data:', err instanceof Error ? err.message : String(err))
   } finally {
     loading.value = false
   }

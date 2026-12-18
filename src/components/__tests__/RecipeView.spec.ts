@@ -1,4 +1,4 @@
-import { vi, describe, it, expect, beforeEach } from 'vitest'
+import { jest, describe, it, expect, beforeEach } from '@jest/globals'
 import { mount } from '@vue/test-utils'
 import RecipeView from '@/modules/recipes/views/RecipeView.vue'
 import { router } from './mock-router'
@@ -8,7 +8,7 @@ import { getFakeRecipe, getFakeRecipes } from '@/mocks/recipe.mock'
 import { setActivePinia, createPinia } from 'pinia'
 // import { useCounterStore } from '../src/stores/counter'
 
-vi.mock('@/modules/recipes/api', () => ({
+jest.mock('@/modules/recipes/api', () => ({
   getRecipe: () => getFakeRecipe('uuid'),
   getLatestRecipes: () => getFakeRecipes(5),
 }))
@@ -17,7 +17,7 @@ describe('RecipeView', () => {
   let wrapper: any
 
   beforeEach(() => {
-    vi.resetAllMocks()
+    jest.resetAllMocks()
     setActivePinia(createPinia())
     wrapper = mount(RecipeView, {
       global: {

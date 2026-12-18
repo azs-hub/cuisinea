@@ -1,7 +1,6 @@
 <!-- UserForm.vue -->
 <template>
   <PvForm
-    v-slot="$form"
     :initialValues="initialValues"
     :resolver="resolver"
     @submit="onFormSubmit"

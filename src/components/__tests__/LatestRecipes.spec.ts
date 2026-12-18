@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect, jest, beforeEach } from '@jest/globals'
 import { mount } from '@vue/test-utils'
 import LatestRecipes from '@/modules/recipes/components/LatestRecipes.vue'
 import { router } from './mock-router'
@@ -17,7 +17,7 @@ const categoryMock: RecipeCategory = {
   label: 'Main',
 }
 
-vi.mock('@/utilities/services/RecipeService', () => ({
+jest.mock('@/modules/recipes/api', () => ({
   getAllRecipeCategories: () => recipesCategories,
   getLatestRecipes: () => mockLatestRecipes,
 }))
@@ -29,7 +29,7 @@ const mockGlobalOptions = (layout: Layout | undefined = undefined) => {
       plugins: [
         router,
         createTestingPinia({
-          createSpy: vi.fn,
+          createSpy: jest.fn,
           stubActions: false,
         }),
       ],
@@ -43,7 +43,7 @@ describe('LatestRecipes', () => {
   let recipesStore: any = null
 
   beforeEach(() => {
-    vi.clearAllMocks()
+    jest.clearAllMocks()
     setActivePinia(createPinia())
     recipesStore = useRecipesStore()
   })
@@ -107,7 +107,7 @@ describe('LatestRecipes', () => {
 
   describe('When there are no latest recipes', () => {
     beforeEach(() => {
-      vi.clearAllMocks()
+      jest.clearAllMocks()
       mockLatestRecipes = []
       recipesStore.fetchLatestRecipes(0)
     })
@@ -138,7 +138,7 @@ describe('LatestRecipes', () => {
 
     it('Diaply the button for all recipes of this category and redirect to the page', async () => {
       const wrapper = mount(LatestRecipes, mockGlobalOptions())
-      const push = vi.spyOn(router, 'push')
+      const push = jest.spyOn(router, 'push')
       const btn = wrapper.find('[data-testid="latest-recipes-category-page-btn"]')
       await btn.trigger('click')
       expect(push).toHaveBeenCalledTimes(1)

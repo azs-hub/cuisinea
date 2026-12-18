@@ -17,7 +17,7 @@ export const userLogin = async (username: string, password: string): Promise<Use
       throw new Error('Invalid username or password')
     }
   } catch (error) {
-    throw new Error('Login failed: ' + error.message)
+    throw new Error('Login failed: ' + (error instanceof Error ? error.message : String(error)))
   }
 }
 
@@ -29,7 +29,7 @@ export const userRegister = async (username: string, email: string): Promise<Use
       throw new Error('Username or email already exist')
     }
   } catch (error) {
-    throw new Error('Register failed: ' + error.message)
+    throw new Error('Register failed: ' + (error instanceof Error ? error.message : String(error)))
   }
 }
 
@@ -44,6 +44,6 @@ export const fetchMyRecipes = async (
       throw new Error('No recipes found')
     }
   } catch (error) {
-    throw new Error('My Recipes failed: ' + error.message)
+    throw new Error('My Recipes failed: ' + (error instanceof Error ? error.message : String(error)))
   }
 }

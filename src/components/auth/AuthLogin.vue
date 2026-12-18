@@ -9,7 +9,6 @@
 
     <div class="mb-5">
       <PvForm
-        v-slot="$form"
         :initialValues
         :resolver
         @submit="onFormSubmit"
