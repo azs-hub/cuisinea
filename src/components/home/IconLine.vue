@@ -14,6 +14,8 @@
 </template>
 
 <style scoped>
+@reference "../../assets/main.css";
+
 .banner-line {
   @apply absolute left-0 stroke-red-900;
   bottom: -60px;

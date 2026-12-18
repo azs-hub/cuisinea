@@ -22,6 +22,8 @@ defineProps<{
 </script>
 
 <style scoped lang="scss">
+@reference "../../assets/main.css";
+
 .header-title {
   @apply justify-center;
 

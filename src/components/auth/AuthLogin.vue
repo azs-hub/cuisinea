@@ -159,6 +159,8 @@ const onFormSubmit = async ({ values, valid }: { values: FormValues; valid: bool
 </script>
 
 <style scoped lang="scss">
+@reference "../../assets/main.css";
+
 .login {
   &-form {
     @apply flex flex-col gap-4 w-full;

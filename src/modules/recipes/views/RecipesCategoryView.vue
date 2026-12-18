@@ -49,6 +49,8 @@ const recipesViewSubTitle = computed<string>(() => `${recipes.value.length} Reci
 </script>
 
 <style lang="scss">
+@reference "../../../assets/main.css";
+
 .recipes-category {
   &__title {
     @apply mb-9;

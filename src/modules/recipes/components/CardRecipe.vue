@@ -44,6 +44,8 @@ defineProps<{
 </script>
 
 <style scoped lang="scss">
+@reference "../../../assets/main.css";
+
 .card-recipe {
   @apply bg-slate-50 p-7;
 
