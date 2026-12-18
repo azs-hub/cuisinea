@@ -92,9 +92,10 @@ import { z } from 'zod'
 import { zodResolver } from '@primevue/forms/resolvers/zod'
 import { useAuthStore } from '@/stores/user'
 import { userLogin } from '@/utilities/services/UserService'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 
 const router = useRouter()
+const route = useRoute()
 
 /*
   Store
@@ -137,13 +138,19 @@ const resolver = zodResolver(
   })
 )
 
+// Only internal paths are accepted, so the redirect query cannot send the user to another site
+const getRedirectPath = (): string => {
+  const redirect = route.query.redirect
+  return typeof redirect === 'string' && /^\/(?![/\\])/.test(redirect) ? redirect : '/'
+}
+
 const onFormSubmit = async ({ values, valid }: { values: FormValues; valid: boolean }) => {
   if (valid) {
     try {
       const user = await userLogin(values.username, values.password)
       authStore.setUser(user)
       apiError.value = null
-      router.push('/')
+      router.push(getRedirectPath())
     } catch (error: any) {
       apiError.value = error.message || 'An error occurred. Please try again.'
     }

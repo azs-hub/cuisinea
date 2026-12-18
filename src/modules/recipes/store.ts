@@ -8,15 +8,16 @@ interface State {
   selectedCategory: RecipeCategory
   categories: RecipeCategory[]
 }
-const initialState: State = {
+// A function, so every store instance (and every $reset) gets its own fresh state object
+const getInitialState = (): State => ({
   recipeList: [] as Recipe[],
   latestRecipes: [] as Recipe[],
   selectedCategory: {} as RecipeCategory,
   categories: [] as RecipeCategory[],
-}
+})
 
 export const useRecipesStore = defineStore('RecipesStore', {
-  state: () => initialState,
+  state: getInitialState,
   actions: {
     async fetchLatestRecipes(listLength: number = 5): Promise<void> {
       this.latestRecipes = await getLatestRecipeService(listLength)

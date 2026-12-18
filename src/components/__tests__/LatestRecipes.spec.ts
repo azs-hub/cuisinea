@@ -1,9 +1,8 @@
 import { describe, it, expect, jest, beforeEach } from '@jest/globals'
-import { mount } from '@vue/test-utils'
+import { mount, flushPromises } from '@vue/test-utils'
 import LatestRecipes from '@/modules/recipes/components/LatestRecipes.vue'
 import { router } from './mock-router'
 import { Layout, RecipeCategory } from '@/modules/recipes/types'
-import { setActivePinia, createPinia } from 'pinia'
 import { createTestingPinia } from '@pinia/testing'
 import { useRecipesStore } from '@/modules/recipes/store'
 import { getFakeAllCategoriesRecipes, getFakeRecipes } from '@/mocks/recipe.mock'
@@ -22,16 +21,16 @@ jest.mock('@/modules/recipes/api', () => ({
   getLatestRecipes: () => mockLatestRecipes,
 }))
 
+// One testing Pinia per test, shared by the test and the mounted component
+let pinia: ReturnType<typeof createTestingPinia>
+
 const mockGlobalOptions = (layout: Layout | undefined = undefined) => {
   return {
     props: { layout },
     global: {
       plugins: [
         router,
-        createTestingPinia({
-          createSpy: jest.fn,
-          stubActions: false,
-        }),
+        pinia,
       ],
       renderStubDefaultSlot: true,
       stubs: ['RecipeList', 'PvButton', 'PvPanel', 'PvChip', 'PvCarousel'],
@@ -44,7 +43,11 @@ describe('LatestRecipes', () => {
 
   beforeEach(() => {
     jest.clearAllMocks()
-    setActivePinia(createPinia())
+    // createTestingPinia makes this Pinia the active one, so the store below is the component's store
+    pinia = createTestingPinia({
+      createSpy: jest.fn,
+      stubActions: false,
+    })
     recipesStore = useRecipesStore()
   })
 
@@ -76,27 +79,33 @@ describe('LatestRecipes', () => {
       expect(recipesStore.getSelectedCategory).toEqual(categoryMock)
     })
 
-    it('Displays the Carousel component', () => {
+    it('Displays the Carousel component', async () => {
       recipesStore.setSelectedCategory({} as RecipeCategory)
       const wrapper = mount(LatestRecipes, mockGlobalOptions(Layout.carousel))
+      // the latest recipes come from an async call
+      await flushPromises()
 
       const component = wrapper.find('[data-testid="latest-recipes-list-layout-component"]')
 
       expect(component.exists()).toBeTruthy()
       expect(component.attributes('data-ref')).toBe(Layout.carousel)
     })
-    it('Displays the Grid component', () => {
+    it('Displays the Grid component', async () => {
       recipesStore.setSelectedCategory({} as RecipeCategory)
       const wrapper = mount(LatestRecipes, mockGlobalOptions(Layout.grid))
+      // the latest recipes come from an async call
+      await flushPromises()
 
       const component = wrapper.find('[data-testid="latest-recipes-list-layout-component"]')
 
       expect(component.exists()).toBeTruthy()
       expect(component.attributes('data-ref')).toBe(Layout.grid)
     })
-    it('Displays the List component', () => {
+    it('Displays the List component', async () => {
       recipesStore.setSelectedCategory({} as RecipeCategory)
       const wrapper = mount(LatestRecipes, mockGlobalOptions(Layout.list))
+      // the latest recipes come from an async call
+      await flushPromises()
 
       const component = wrapper.find('[data-testid="latest-recipes-list-layout-component"]')
 
@@ -137,7 +146,10 @@ describe('LatestRecipes', () => {
     })
 
     it('Diaply the button for all recipes of this category and redirect to the page', async () => {
+      // the button is only displayed when a category is selected
+      recipesStore.setSelectedCategory(categoryMock)
       const wrapper = mount(LatestRecipes, mockGlobalOptions())
+      await flushPromises()
       const push = jest.spyOn(router, 'push')
       const btn = wrapper.find('[data-testid="latest-recipes-category-page-btn"]')
       await btn.trigger('click')

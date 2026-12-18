@@ -83,7 +83,7 @@ const resolver = zodResolver(
 const onFormSubmit = async ({ values, valid }: { values: FormValues; valid: boolean }) => {
   if (valid) {
     try {
-      const user = await userRegister(values.username, values.password)
+      const user = await userRegister(values.username, values.email)
       authStore.setUser(user)
       apiError.value = undefined
       router.push('/')

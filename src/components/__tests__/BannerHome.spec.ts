@@ -1,10 +1,9 @@
 import { describe, it, expect, beforeEach, jest } from '@jest/globals'
-import { mount } from '@vue/test-utils'
+import { mount, flushPromises } from '@vue/test-utils'
 import BannerHome from '@/components/home/BannerHome.vue'
 import { RecipeCategory } from '@/modules/recipes/types'
 import { getFakeAllCategoriesRecipes } from '@/mocks/recipe.mock'
 import { router } from './mock-router'
-import { setActivePinia, createPinia } from 'pinia'
 import { createTestingPinia } from '@pinia/testing'
 import { useRecipesStore } from '@/modules/recipes/store'
 
@@ -16,15 +15,15 @@ jest.mock('@/modules/recipes/api', () => ({
 
 const selectedCategory: RecipeCategory = recipesCategories[0]
 
+// One testing Pinia per test, shared by the test and the mounted component
+let pinia: ReturnType<typeof createTestingPinia>
+
 const mockGlobalOptions = () => {
   return {
     global: {
       plugins: [
         router,
-        createTestingPinia({
-          createSpy: jest.fn,
-          stubActions: false,
-        }),
+        pinia,
       ],
       renderStubDefaultSlot: true,
       stubs: ['IconTomato', 'IconCabbage', 'IconCarrot', 'IconLine', 'PvButton'],
@@ -39,7 +38,11 @@ describe('BannerHome', () => {
     jest.clearAllMocks()
     // jest.mocked(getAllRecipeCategories).mockReset()
 
-    setActivePinia(createPinia())
+    // createTestingPinia makes this Pinia the active one, so the store below is the component's store
+    pinia = createTestingPinia({
+      createSpy: jest.fn,
+      stubActions: false,
+    })
     recipesStore = useRecipesStore()
   })
 
@@ -51,11 +54,15 @@ describe('BannerHome', () => {
 
   it('Fetch all categories', async () => {
     mount(BannerHome, mockGlobalOptions())
+    // the categories come from an async call
+    await flushPromises()
     expect(recipesStore.categories).toEqual(recipesCategories)
   })
 
-  it('Select and Unselect a Category when click on category button', () => {
+  it('Select and Unselect a Category when click on category button', async () => {
     const wrapper = mount(BannerHome, mockGlobalOptions())
+    // the categories come from an async call
+    await flushPromises()
     const categoryBtn = wrapper.findComponent('pv-button-stub')
 
     expect(categoryBtn.exists()).toBeTruthy()

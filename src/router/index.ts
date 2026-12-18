@@ -1,4 +1,5 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHistory, type RouteLocationNormalized } from 'vue-router'
+import { useAuthStore } from '@/stores/user'
 import HomeView from '../views/HomeView.vue'
 const RecipeView = () => import('@/modules/recipes/views/RecipeView.vue')
 const RecipesCategoryView = () => import('@/modules/recipes/views/RecipesCategoryView.vue')
@@ -54,11 +55,13 @@ const routes = [
         path: 'my-account',
         name: 'my-account',
         component: UserAccount,
+        meta: { requiresAuth: true },
       },
       {
         path: 'my-recipes',
         name: 'my-recipes',
         component: AuthLogin,
+        meta: { requiresAuth: true },
       },
     ],
   },
@@ -69,6 +72,16 @@ const router = createRouter({
   routes,
 })
 
-export { routes }
+// Redirects to the login page (remembering where the user wanted to go) when the route needs a user
+const requireAuth = (to: RouteLocationNormalized) => {
+  const authStore = useAuthStore()
+  if (to.meta.requiresAuth && !authStore.isAuthenticated) {
+    return { name: 'login', query: { redirect: to.fullPath } }
+  }
+}
+
+router.beforeEach(requireAuth)
+
+export { routes, requireAuth }
 
 export default router
