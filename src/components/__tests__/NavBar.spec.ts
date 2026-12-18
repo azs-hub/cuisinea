@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect, jest, beforeEach } from '@jest/globals'
 import { mount } from '@vue/test-utils'
 import NavBar from '@/components/NavBar.vue'
 import { Recipe } from '@/modules/recipes/types'
@@ -23,7 +23,7 @@ const mockGlobalOptions = () => {
         PrimeVue,
         router,
         createTestingPinia({
-          createSpy: vi.fn,
+          createSpy: jest.fn,
           stubActions: false,
         }),
       ],
@@ -47,7 +47,7 @@ describe('NavBar', () => {
   let authStore: any = null
 
   beforeEach(() => {
-    vi.clearAllMocks()
+    jest.clearAllMocks()
     setActivePinia(createPinia())
     authStore = useAuthStore()
   })

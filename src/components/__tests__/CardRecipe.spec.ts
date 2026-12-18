@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from 'vitest'
+import { describe, it, expect, jest } from '@jest/globals'
 import { mount } from '@vue/test-utils'
 import CardRecipe from '@/modules/recipes/components/CardRecipe.vue'
 import { Recipe } from '@/modules/recipes/types'
@@ -32,7 +32,7 @@ describe('CardRecipe', () => {
 
   it('Redirect to the recipe page by the title', () => {
     const wrapper = mount(CardRecipe, mockGlobalOptions(recipe))
-    const push = vi.spyOn(router, 'push')
+    const push = jest.spyOn(router, 'push')
 
     const recipeLink = wrapper.find('[data-testid="card-recipe-title-link"]')
 
@@ -51,7 +51,7 @@ describe('CardRecipe', () => {
 
   it('Redirect to the recipe page by the MakeIt Button', () => {
     const wrapper = mount(CardRecipe, mockGlobalOptions(recipe))
-    const push = vi.spyOn(router, 'push')
+    const push = jest.spyOn(router, 'push')
     const makeit = wrapper.find('[data-testid="card-recipe-btn-link"]')
 
     expect(makeit.exists()).toBeTruthy()

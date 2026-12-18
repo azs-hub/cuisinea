@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, vi } from 'vitest'
+import { describe, it, expect, beforeEach, jest } from '@jest/globals'
 import { mount } from '@vue/test-utils'
 import BannerHome from '@/components/home/BannerHome.vue'
 import { RecipeCategory } from '@/modules/recipes/types'
@@ -10,7 +10,7 @@ import { useRecipesStore } from '@/modules/recipes/store'
 
 const recipesCategories: RecipeCategory[] = getFakeAllCategoriesRecipes()
 
-vi.mock('@/modules/recipes/api', () => ({
+jest.mock('@/modules/recipes/api', () => ({
   getAllRecipeCategories: () => recipesCategories,
 }))
 
@@ -22,7 +22,7 @@ const mockGlobalOptions = () => {
       plugins: [
         router,
         createTestingPinia({
-          createSpy: vi.fn,
+          createSpy: jest.fn,
           stubActions: false,
         }),
       ],
@@ -36,8 +36,8 @@ describe('BannerHome', () => {
   let recipesStore: any = null
 
   beforeEach(() => {
-    vi.clearAllMocks()
-    // vi.mocked(getAllRecipeCategories).mockReset()
+    jest.clearAllMocks()
+    // jest.mocked(getAllRecipeCategories).mockReset()
 
     setActivePinia(createPinia())
     recipesStore = useRecipesStore()
