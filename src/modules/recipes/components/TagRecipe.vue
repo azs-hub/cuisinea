@@ -30,6 +30,8 @@ defineProps<{
 </script>
 
 <style scoped lang="scss">
+@reference "../../../assets/main.css";
+
 .recipe-tags {
   @apply capitalize my-6 pb-3;
   &__tag {

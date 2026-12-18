@@ -334,6 +334,8 @@
 </template>
 
 <style scoped>
+@reference "../../assets/main.css";
+
 .banner-carrot {
   @apply absolute top-1/4 right-1/4;
   width: 300px;

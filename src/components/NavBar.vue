@@ -148,6 +148,8 @@ const menuToggle = (event: MouseEvent) => {
 </script>
 
 <style lang="scss">
+@reference "../assets/main.css";
+
 .p-menubar {
   &-item-content {
     @apply py-2;

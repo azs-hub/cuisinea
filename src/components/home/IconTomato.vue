@@ -119,6 +119,8 @@
 </template>
 
 <style scoped>
+@reference "../../assets/main.css";
+
 .banner-tomato {
   @apply absolute right-1/4 bottom-1/4;
 }

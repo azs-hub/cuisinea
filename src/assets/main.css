@@ -1,3 +1,54 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import '@fontsource-variable/fraunces/full.css';
+@import '@fontsource-variable/fraunces/full-italic.css';
+@import '@fontsource-variable/dm-sans';
+@import 'tailwindcss';
+
+/*
+ * Cuisinea design tokens (source of truth: the validated "Cuisinea v2 - Mockups").
+ * This @theme block is framework-agnostic: it is copied as is to the Nuxt, React and Next ports.
+ */
+@theme {
+  --font-display: 'Fraunces Variable', Georgia, serif;
+  --font-sans: 'DM Sans Variable', system-ui, sans-serif;
+
+  /* Brand */
+  --color-ink: #4a1424; /* burgundy: text, borders, hard shadows */
+  --color-ink-soft: #6b3342; /* secondary text */
+  --color-ink-muted: #5b2233;
+  --color-cream: #fff6e9; /* page background */
+  --color-banner: #f7c9d4; /* pink home banner */
+  --color-accent: #a8281c; /* tomato red: actions, hearts */
+  --color-tag: #fbe3ea; /* tag pill background */
+  --color-tag-ink: #8f2d52; /* tag pill text */
+  --color-line: #e8dad4; /* 1px card borders */
+  --color-leaf: #3e7b3a; /* green accents */
+
+  /* Photo placeholders / category tints */
+  --color-tint-pink: #e8c4d2;
+  --color-tint-lilac: #dac9e3;
+  --color-tint-sage: #cfe0c4;
+  --color-tint-mint: #b9dddb;
+  --color-tint-sand: #f2d9b8;
+  --color-tint-butter: #f6e3a6;
+
+  --radius-card: 14px;
+  --radius-panel: 20px;
+
+  --shadow-hard: 4px 4px 0 #4a1424;
+  --shadow-hard-sm: 2px 2px 0 #4a1424;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 800;
+  }
+}

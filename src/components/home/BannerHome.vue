@@ -63,6 +63,8 @@ onMounted(() => {
 </script>
 
 <style scoped lang="scss">
+@reference "../../assets/main.css";
+
 .home-banner {
   @apply relative py-40;
 

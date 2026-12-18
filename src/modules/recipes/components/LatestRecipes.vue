@@ -106,6 +106,8 @@ onMounted(async () => {
 </script>
 
 <style scoped lang="scss">
+@reference "../../../assets/main.css";
+
 .latest-recipes {
   &__title {
     @apply relative uppercase mb-9 tracking-wider text-red-800 font-semibold inline-flex items-center;

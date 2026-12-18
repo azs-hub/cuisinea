@@ -22,6 +22,8 @@
 </template>
 
 <style scoped lang="scss">
+@reference "../assets/main.css";
+
 .footer {
   @apply my-10;
 }

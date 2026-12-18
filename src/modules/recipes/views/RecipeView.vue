@@ -160,6 +160,8 @@ defineExpose({
 </script>
 
 <style lang="scss" scoped>
+@reference "../../../assets/main.css";
+
 .recipe {
   &__title {
     @apply uppercase text-red-700 mb-5 text-4xl font-semibold text-center tracking-wider;
