@@ -12,7 +12,7 @@ module.exports = {
     '^.+\\.m?js$': 'babel-jest',
   },
   // PrimeVue packages ship ESM only, so they must go through babel-jest
-  transformIgnorePatterns: ['/node_modules/(?!(@primevue|@primeuix|primevue)/)'],
+  transformIgnorePatterns: ['/node_modules/(?!(@primevue|@primeuix|primevue|reka-ui|@vueuse|ohash)/)'],
   moduleNameMapper: {
     '\\.(css|scss|sass)$': 'identity-obj-proxy',
     '\\.(jpg|jpeg|png|gif|svg|webp)$': '<rootDir>/jest.fileMock.cjs',
