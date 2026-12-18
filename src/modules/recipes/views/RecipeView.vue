@@ -62,9 +62,9 @@
                 <template #title>{{ ingredient.name }}</template>
                 <template #subtitle
                   >{{ ingredient.quantity }}
-                  <span v-if="isMeasurementUnit(ingredient.unit)"
-                    >{ { ingredient.unit } }</span
-                  ></template
+                  <span v-if="isMeasurementUnit(ingredient.unit)">{{
+                    ingredient.unit
+                  }}</span></template
                 >
               </PvCard>
             </div>

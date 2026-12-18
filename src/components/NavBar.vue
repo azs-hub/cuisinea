@@ -45,6 +45,7 @@
             <PvButton
               label="Login"
               rounded
+              data-testid="navbar-login-btn"
             />
           </router-link>
           <div v-else>
@@ -54,9 +55,9 @@
               aria-haspopup="true"
               aria-controls="overlay_menu"
               variant="text"
+              data-testid="navbar-account-btn"
             >
               <PvAvatar
-                v-if="authStore.isAuthenticated"
                 image="https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png"
                 shape="circle"
               />
