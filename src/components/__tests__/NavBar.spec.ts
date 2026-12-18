@@ -44,12 +44,10 @@ const mockGlobalOptions = () => {
 }
 
 describe('NavBar', () => {
-  let authStore: any = null
-
   beforeEach(() => {
     jest.clearAllMocks()
     setActivePinia(createPinia())
-    authStore = useAuthStore()
+    useAuthStore()
   })
 
   it('Displays the navbar', () => {

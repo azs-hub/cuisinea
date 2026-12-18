@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { RouterView } from 'vue-router'
 import NavBar from './components/NavBar.vue'
-import Footer from './components/Footer.vue'
+import AppFooter from './components/AppFooter.vue'
 </script>
 
 <template>
   <NavBar />
   <RouterView :key="$route.path" />
-  <Footer />
+  <AppFooter />
 </template>
 
 <style scoped></style>

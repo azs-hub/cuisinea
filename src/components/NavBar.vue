@@ -142,7 +142,7 @@ const userMenuItems = ref([
 /*
   Methods
 */
-const menuToggle = (event) => {
+const menuToggle = (event: MouseEvent) => {
   userMenu.value.toggle(event)
 }
 </script>
