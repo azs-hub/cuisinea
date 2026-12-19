@@ -18,9 +18,9 @@ export const buttonVariants = cva(
         link: 'border-transparent bg-transparent text-ink underline decoration-accent decoration-wavy underline-offset-8',
       },
       size: {
-        default: 'min-h-11 px-6 text-[17px]',
-        sm: 'min-h-9 px-4 text-sm',
-        icon: 'size-11',
+        default: 'min-h-control px-6 text-control',
+        sm: 'min-h-control-sm px-4 text-sm',
+        icon: 'size-control',
       },
     },
     defaultVariants: {

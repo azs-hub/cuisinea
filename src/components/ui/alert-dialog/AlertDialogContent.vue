@@ -21,7 +21,7 @@ const props = defineProps<{
       data-slot="alert-dialog-content"
       :class="
         cn(
-          'fixed inset-x-4 top-1/2 z-50 mx-auto grid max-w-md -translate-y-1/2 gap-4 rounded-panel border-2 border-ink bg-cream p-6 text-ink shadow-hard',
+          'fixed inset-x-4 top-1/2 z-50 mx-auto grid max-w-md -translate-y-1/2 gap-4 rounded-panel border-2 border-ink bg-cream p-surface text-ink shadow-hard',
           props.class
         )
       "
