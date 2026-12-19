@@ -15,7 +15,7 @@ const { toasts } = useToastManager()
     data-slot="toast"
     :class="
       cn(
-        'grid grid-cols-[auto_1fr_auto] items-start gap-3 rounded-card border-2 border-ink bg-cream p-4 text-ink shadow-hard',
+        'grid grid-cols-[auto_1fr_auto] items-start gap-3 rounded-card border-2 border-ink bg-cream p-toast text-ink shadow-hard',
         item.status === 'error' && 'border-accent'
       )
     "

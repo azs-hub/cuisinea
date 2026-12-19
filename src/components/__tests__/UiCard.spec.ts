@@ -13,7 +13,7 @@ describe('Card (ui)', () => {
     const wrapper = mount(Card, { attrs: { class: 'p-2' } })
 
     expect(wrapper.classes()).toContain('p-2')
-    expect(wrapper.classes()).not.toContain('p-6')
+    expect(wrapper.classes()).not.toContain('p-surface')
   })
 
   it('Renders the title as a level 3 heading by default', () => {

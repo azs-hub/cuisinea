@@ -15,7 +15,7 @@ const modelValue = defineModel<string | number>()
     data-slot="input"
     :class="
       cn(
-        'min-h-[52px] w-full rounded-card border-2 border-ink bg-white px-4 text-[17px] font-medium text-ink placeholder:text-ink-soft/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent aria-invalid:border-accent disabled:cursor-not-allowed disabled:opacity-50',
+        'min-h-field w-full rounded-card border-2 border-ink bg-field px-4 text-control font-medium text-ink placeholder:text-ink-soft/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent aria-invalid:border-accent disabled:cursor-not-allowed disabled:opacity-50',
         props.class
       )
     "
