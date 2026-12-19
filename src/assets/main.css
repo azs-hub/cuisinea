@@ -31,6 +31,15 @@
   --color-tint-sand: #f2d9b8;
   --color-tint-butter: #f6e3a6;
 
+  /* Sizes and spacing, named by role (Tailwind 4: --spacing-* gives p-*, min-h-*, size-*, gap-*...) */
+  --spacing-control: 2.75rem; /* 44px: button, select trigger */
+  --spacing-control-sm: 2.25rem; /* 36px: small button, tab, select item */
+  --spacing-field: 3.25rem; /* 52px: text field */
+  --spacing-surface: 1.5rem; /* 24px: padding of a card or a panel */
+  --spacing-toast: 1rem; /* 16px: padding of a toast, which is denser than a card */
+  --text-control: 17px; /* text of buttons and fields */
+  --color-field: #ffffff; /* background of a text field */
+
   --radius-card: 14px;
   --radius-panel: 20px;
 

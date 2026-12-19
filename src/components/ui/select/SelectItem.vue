@@ -18,7 +18,7 @@ const props = defineProps<{
     :disabled="props.disabled"
     :class="
       cn(
-        'relative flex min-h-9 w-full cursor-pointer items-center rounded-card py-1 pr-2 pl-8 text-sm font-medium outline-none select-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[highlighted]:bg-tag data-[highlighted]:text-tag-ink',
+        'relative flex min-h-control-sm w-full cursor-pointer items-center rounded-card py-1 pr-2 pl-8 text-sm font-medium outline-none select-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[highlighted]:bg-tag data-[highlighted]:text-tag-ink',
         props.class
       )
     "

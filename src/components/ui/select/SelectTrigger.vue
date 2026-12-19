@@ -14,7 +14,7 @@ const props = defineProps<{
     data-slot="select-trigger"
     :class="
       cn(
-        'flex min-h-11 w-full cursor-pointer items-center justify-between gap-2 rounded-card border-2 border-ink bg-cream px-4 text-base font-medium text-ink data-[placeholder]:text-ink-soft/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent aria-invalid:border-accent disabled:cursor-not-allowed disabled:opacity-50 [&_svg]:shrink-0',
+        'flex min-h-control w-full cursor-pointer items-center justify-between gap-2 rounded-card border-2 border-ink bg-cream px-4 text-control font-medium text-ink data-[placeholder]:text-ink-soft/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent aria-invalid:border-accent disabled:cursor-not-allowed disabled:opacity-50 [&_svg]:shrink-0',
         props.class
       )
     "
