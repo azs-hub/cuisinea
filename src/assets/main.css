@@ -6,8 +6,10 @@
 /*
  * Cuisinea design tokens (source of truth: the validated "Cuisinea v2 - Mockups").
  * This @theme block is framework-agnostic: it is copied as is to the Nuxt, React and Next ports.
+ * `static` keeps every token in the production CSS, even one that no class uses yet: the /design-system page
+ * reads them all from the browser (docs/adr/0002).
  */
-@theme {
+@theme static {
   --font-display: 'Fraunces Variable', Georgia, serif;
   --font-sans: 'DM Sans Variable', system-ui, sans-serif;
 
