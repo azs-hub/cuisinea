@@ -3,6 +3,7 @@ import { useAuthStore } from '@/stores/user'
 import HomeView from '../views/HomeView.vue'
 const RecipeView = () => import('@/modules/recipes/views/RecipeView.vue')
 const RecipesCategoryView = () => import('@/modules/recipes/views/RecipesCategoryView.vue')
+const DesignSystemView = () => import('@/modules/design-system/DesignSystemView.vue')
 const AuthView = () => import('../views/AuthView.vue')
 const AuthLogin = () => import('@/components/auth/AuthLogin.vue')
 const AuthRegister = () => import('@/components/auth/AuthRegister.vue')
@@ -30,6 +31,12 @@ const routes = [
     path: '/recipe/:id',
     name: 'recipe',
     component: RecipeView,
+  },
+  {
+    // Public on purpose (docs/adr/0002), loaded on demand, not linked from the NavBar
+    path: '/design-system',
+    name: 'design-system',
+    component: DesignSystemView,
   },
   {
     path: '/user',
