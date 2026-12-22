@@ -14,6 +14,12 @@ import {
   AlertDialogTrigger,
 } from '@/components/ui/alert-dialog'
 import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu'
+import {
   Select,
   SelectContent,
   SelectItem,
@@ -490,6 +496,30 @@ const showErrorToast = () =>
               </div>
             </AlertDialogContent>
           </AlertDialog>
+        </div>
+      </section>
+
+      <section
+        aria-labelledby="dropdown-menu-title"
+        class="grid gap-3"
+        data-testid="component-dropdown-menu"
+      >
+        <h3
+          id="dropdown-menu-title"
+          class="text-2xl"
+          >Dropdown menu</h3
+        >
+        <div>
+          <DropdownMenu>
+            <DropdownMenuTrigger>
+              <Button variant="outline">Open the account menu</Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="start">
+              <DropdownMenuItem>My recipes</DropdownMenuItem>
+              <DropdownMenuItem disabled>Disabled item</DropdownMenuItem>
+              <DropdownMenuItem>Log out</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
         </div>
       </section>
 

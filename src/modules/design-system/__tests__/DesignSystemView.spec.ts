@@ -117,6 +117,7 @@ describe('DesignSystemView', () => {
     'tabs',
     'card',
     'alert-dialog',
+    'dropdown-menu',
     'toast',
     'skeleton',
   ])('shows the %s component in a titled section', async (name) => {
