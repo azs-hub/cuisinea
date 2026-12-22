@@ -41,9 +41,10 @@ const categoryId: string | string[] = getParamValue(route.params.categoryId)
 const currentCategory = computed<RecipeCategory | undefined>(() => getRecipeCategory(categoryId))
 const recipes = computed<Recipe[]>(() => getRecipesByCategoryId(categoryId))
 const isRecipesAvailable = computed<boolean>(() => !!recipes.value.length)
-const recipesViewTitle = computed<string>(
-  () =>
-    `Discover all our <span class='recipes-category__title--underline'>${currentCategory?.value?.label}</span> Recipes`
+const recipesViewTitle = computed<string>(() =>
+  currentCategory.value
+    ? `Discover all our <span class='recipes-category__title--underline'>${currentCategory.value.label}</span> Recipes`
+    : 'Discover all our Recipes'
 )
 const recipesViewSubTitle = computed<string>(() => `${recipes.value.length} Recipes`)
 </script>

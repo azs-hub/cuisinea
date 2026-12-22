@@ -1,33 +1,12 @@
+<script setup lang="ts">
+import BrandName from '@/components/shared/BrandName.vue'
+</script>
+
 <template>
-  <div>
-    <footer class="footer">
-      <div class="container mx-auto">
-        <div class="flex flex-col">
-          <ul class="flex justify-center">
-            <li class="footer-link"><a href="#">Privacy Policy</a></li>
-            <li class="footer-link"><a href="#">Terms Conditions</a></li>
-          </ul>
-          <div class="flex justify-center">
-            <RouterLink to="/">
-              <img
-                src="@/assets/logo.jpg"
-                width="150"
-              />
-            </RouterLink>
-          </div>
-        </div>
-      </div>
-    </footer>
-  </div>
+  <footer class="bg-ink px-4 py-8 text-cream md:px-10">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3">
+      <BrandName class="text-2xl" />
+      <p class="text-sm text-cream/80">Cuisinea · portfolio project, mock data only.</p>
+    </div>
+  </footer>
 </template>
-
-<style scoped lang="scss">
-@reference "../assets/main.css";
-
-.footer {
-  @apply my-10;
-}
-.footer-link {
-  @apply mr-3;
-}
-</style>

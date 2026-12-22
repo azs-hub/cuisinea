@@ -1,14 +1,13 @@
 <script setup lang="ts">
 import { RouterView } from 'vue-router'
-import NavBar from './components/NavBar.vue'
-import AppFooter from './components/AppFooter.vue'
+import DefaultLayout from './layouts/DefaultLayout.vue'
 import { Toaster } from './components/ui/toast'
 </script>
 
 <template>
-  <NavBar />
-  <RouterView :key="$route.path" />
-  <AppFooter />
+  <DefaultLayout>
+    <RouterView :key="$route.path" />
+  </DefaultLayout>
   <Toaster />
 </template>
 
