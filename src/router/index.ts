@@ -4,6 +4,7 @@ import HomeView from '../views/HomeView.vue'
 const RecipeView = () => import('@/modules/recipes/views/RecipeView.vue')
 const RecipesCategoryView = () => import('@/modules/recipes/views/RecipesCategoryView.vue')
 const DesignSystemView = () => import('@/modules/design-system/DesignSystemView.vue')
+const FavouritesView = () => import('../views/FavouritesView.vue')
 const AuthView = () => import('../views/AuthView.vue')
 const AuthLogin = () => import('@/components/auth/AuthLogin.vue')
 const AuthRegister = () => import('@/components/auth/AuthRegister.vue')
@@ -37,6 +38,12 @@ const routes = [
     path: '/design-system',
     name: 'design-system',
     component: DesignSystemView,
+  },
+  {
+    path: '/favourites',
+    name: 'favourites',
+    component: FavouritesView,
+    meta: { requiresAuth: true },
   },
   {
     path: '/user',

@@ -1,69 +1,73 @@
-import { describe, it, expect, jest, beforeEach } from '@jest/globals'
-import { mount } from '@vue/test-utils'
+import { describe, it, expect, afterEach } from '@jest/globals'
+import { DOMWrapper, flushPromises, mount, type VueWrapper } from '@vue/test-utils'
 import NavBar from '@/components/NavBar.vue'
-import { Recipe } from '@/modules/recipes/types'
-import { getFakeRecipes } from '@/mocks/recipe.mock'
 import { router } from './mock-router'
-import { setActivePinia, createPinia } from 'pinia'
-import { createTestingPinia } from '@pinia/testing'
-import { useAuthStore } from '@/stores/user'
-import PrimeVue from 'primevue/config'
 
-import Menubar from 'primevue/menubar'
-import Dropdown from 'primevue/dropdown'
+let wrapper: VueWrapper | undefined
 
-const recipes: Recipe[] = getFakeRecipes(5)
+afterEach(() => {
+  wrapper?.unmount()
+  wrapper = undefined
+  document.body.innerHTML = ''
+})
 
-const mockGlobalOptions = () => {
-  return {
-    // shallow: true,
-    props: { recipes: recipes },
-    global: {
-      plugins: [
-        PrimeVue,
-        router,
-        createTestingPinia({
-          createSpy: jest.fn,
-          stubActions: false,
-        }),
-      ],
-      renderStubDefaultSlot: true,
-      stubs: ['PvInputText', 'PvAvatar', 'PvButton', 'PvMenu'],
-      components: {
-        PvMenubar: Menubar,
-        PvDropdown: Dropdown,
-      },
-
-      // directives: {
-      //   ripple() {
-      //     /* stub */
-      //   },
-      // },
-    },
-  }
+async function mountNavBar(user: { username: string } | null) {
+  router.push('/')
+  await router.isReady()
+  wrapper = mount(NavBar, {
+    props: { user },
+    attachTo: document.body,
+    global: { plugins: [router] },
+  })
+  await flushPromises()
+  return wrapper
 }
 
+const navLinks = (view: VueWrapper) =>
+  view.findAll('nav[aria-label="Main"] a').map((link) => [link.text(), link.attributes('href')])
+
 describe('NavBar', () => {
-  beforeEach(() => {
-    jest.clearAllMocks()
-    setActivePinia(createPinia())
-    useAuthStore()
+  it('Offers a visitor the recipes, log in and sign up', async () => {
+    const view = await mountNavBar(null)
+
+    expect(navLinks(view)).toEqual([['Recipes', '/recipes']])
+    expect(view.get('[data-testid="navbar-login-btn"]').attributes('href')).toBe('/user/login')
+    expect(view.get('[data-testid="navbar-signup-btn"]').attributes('href')).toBe('/user/register')
+    expect(view.find('[data-testid="navbar-account-btn"]').exists()).toBe(false)
   })
 
-  it('Displays the navbar', () => {
-    const wrapper = mount(NavBar, mockGlobalOptions())
-    const previewContainer = wrapper.find('[data-testid="navbar"]')
+  it('Offers a logged in user their pages and the account menu instead', async () => {
+    const view = await mountNavBar({ username: 'Anna Smith' })
 
-    expect(previewContainer.exists()).toBeTruthy()
+    expect(navLinks(view)).toEqual([
+      ['Recipes', '/recipes'],
+      ['My recipes', '/user/my-recipes'],
+      ['Favourites', '/favourites'],
+    ])
+    const account = view.get('[data-testid="navbar-account-btn"]')
+    expect(account.attributes('aria-label')).toBe('Account menu for Anna Smith')
+    expect(account.text()).toBe('AS')
+    expect(view.find('[data-testid="navbar-login-btn"]').exists()).toBe(false)
   })
 
-  it('Displays the Login Button and redirect to the page', () => {
-    console.log(localStorage.getItem('user'))
-    const wrapper = mount(NavBar, mockGlobalOptions())
-    const previewContainer = wrapper.find('[data-testid="navbar-login-btn"]')
+  it('Asks to log out from the account menu, without doing it itself', async () => {
+    const view = await mountNavBar({ username: 'anna' })
+    await view.get('[data-testid="navbar-account-btn"]').trigger('keydown', { key: 'Enter' })
+    await flushPromises()
 
-    console.log(wrapper.html())
+    const item = new DOMWrapper(document.body).get('[role="menuitem"]')
+    expect(item.text()).toBe('Log out')
+    await item.trigger('keydown', { key: 'Enter' })
+    await flushPromises()
 
-    expect(previewContainer.exists()).toBeTruthy()
+    expect(view.emitted('logout')).toHaveLength(1)
+  })
+
+  it('Marks the link of the current page', async () => {
+    const view = await mountNavBar(null)
+    await router.push('/recipes')
+    await flushPromises()
+
+    expect(view.get('nav a').attributes('aria-current')).toBe('page')
   })
 })

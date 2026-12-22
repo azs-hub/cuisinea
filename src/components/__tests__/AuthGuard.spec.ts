@@ -22,6 +22,10 @@ describe('Auth guard', () => {
     expect(route?.meta?.requiresAuth).toBe(true)
   })
 
+  it('Requires a user for the favourites page', () => {
+    expect(routes.find((route) => route.name === 'favourites')?.meta?.requiresAuth).toBe(true)
+  })
+
   it.each(['login', 'register'])('Does not require a user for the route %s', (name) => {
     const route = authRoutes.find((authRoute) => authRoute.name === name)
 
