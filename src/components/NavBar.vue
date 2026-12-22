@@ -48,7 +48,9 @@ const linkClass =
       aria-label="Main"
       class="order-last w-full md:order-none md:w-auto"
     >
-      <ul class="flex flex-wrap items-center justify-center gap-x-4 text-control md:gap-x-7 font-medium">
+      <ul
+        class="flex flex-wrap items-center justify-center gap-x-4 text-control md:gap-x-7 font-medium"
+      >
         <li
           v-for="link in links"
           :key="link.label"
