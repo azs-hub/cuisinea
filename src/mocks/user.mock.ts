@@ -5,7 +5,7 @@ import { simpleFaker } from '@faker-js/faker'
 export const getFakeUser = (): User => {
   return {
     id: simpleFaker.string.uuid(),
-    username: faker.person.firstName(),
+    displayName: faker.person.firstName(),
     email: faker.internet.email(),
     token: faker.internet.jwt(),
   }

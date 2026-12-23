@@ -78,4 +78,5 @@ app.directive('ripple', Ripple)
 
 app.use(ToastService)
 
-app.mount('#app')
+// Waits for the first route so that a page without layout does not flash the NavBar
+router.isReady().then(() => app.mount('#app'))

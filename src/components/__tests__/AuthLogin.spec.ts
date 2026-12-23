@@ -1,102 +1,86 @@
-import { describe, it, expect, jest, beforeEach } from '@jest/globals'
-import { mount, flushPromises } from '@vue/test-utils'
-import { defineComponent } from 'vue'
-import { createTestingPinia } from '@pinia/testing'
-import AuthLogin from '@/components/auth/AuthLogin.vue'
+import { describe, it, expect, beforeEach } from '@jest/globals'
+import LoginView from '@/modules/auth/views/LoginView.vue'
 import { useAuthStore } from '@/stores/user'
-import { userLogin } from '@/utilities/services/UserService'
-import { getFakeUser } from '@/mocks/user.mock'
+import { fillAndSubmit, mountAuthView } from './auth-helpers'
 
-const mockPush = jest.fn()
-const mockRoute = { query: {} as Record<string, unknown> }
+const anais = { 'login-email': 'anais@cuisinea.demo', 'login-password': 'cuisinea' }
 
-jest.mock('vue-router', () => ({
-  ...jest.requireActual<typeof import('vue-router')>('vue-router'),
-  useRouter: () => ({ push: mockPush }),
-  useRoute: () => mockRoute,
-}))
-
-jest.mock('@/utilities/services/UserService', () => ({
-  userLogin: jest.fn(),
-}))
-
-// PvForm is a PrimeVue component: this stub only renders its content and lets the test emit "submit"
-const PvForm = defineComponent({
-  name: 'PvForm',
-  emits: ['submit'],
-  render() {
-    return this.$slots.default?.()
-  },
-})
-
-const credentials = { username: 'ana', password: 'Ana123' }
-
-const mockGlobalOptions = () => {
-  return {
-    global: {
-      plugins: [createTestingPinia({ createSpy: jest.fn })],
-      components: { PvForm },
-      stubs: ['PvFormField', 'PvInputText', 'PvPassword', 'PvMessage', 'PvButton', 'RouterLink'],
-    },
-  }
-}
-
-const login = async (wrapper: ReturnType<typeof mount>, valid = true) => {
-  wrapper.findComponent(PvForm).vm.$emit('submit', { values: credentials, valid })
-  await flushPromises()
-}
-
-describe('AuthLogin', () => {
+describe('LoginView', () => {
   beforeEach(() => {
-    jest.clearAllMocks()
-    mockRoute.query = {}
-    jest.mocked(userLogin).mockResolvedValue(getFakeUser())
+    localStorage.clear()
+    document.body.innerHTML = ''
   })
 
-  it('Logs in with the username and the password', async () => {
-    const wrapper = mount(AuthLogin, mockGlobalOptions())
+  it.each(['anais@cuisinea.demo', 'guest@cuisinea.demo'])(
+    'Logs in with the displayed demo account %s',
+    async (email) => {
+      const { wrapper, router } = await mountAuthView(LoginView, '/user/login')
+      expect(wrapper.text()).toContain(email)
 
-    await login(wrapper)
+      await fillAndSubmit(wrapper, { ...anais, 'login-email': email })
 
-    expect(userLogin).toHaveBeenCalledWith(credentials.username, credentials.password)
-    expect(useAuthStore().setUser).toHaveBeenCalledTimes(1)
-  })
-
-  it('Does not log in when the form is not valid', async () => {
-    const wrapper = mount(AuthLogin, mockGlobalOptions())
-
-    await login(wrapper, false)
-
-    expect(userLogin).not.toHaveBeenCalled()
-    expect(mockPush).not.toHaveBeenCalled()
-  })
-
-  it('Goes to the home page by default', async () => {
-    const wrapper = mount(AuthLogin, mockGlobalOptions())
-
-    await login(wrapper)
-
-    expect(mockPush).toHaveBeenCalledWith('/')
-  })
+      expect(useAuthStore().user?.email).toBe(email)
+      expect(router.currentRoute.value.fullPath).toBe('/')
+    }
+  )
 
   it('Goes back to the page the user asked for', async () => {
-    mockRoute.query = { redirect: '/user/my-account' }
-    const wrapper = mount(AuthLogin, mockGlobalOptions())
+    const { wrapper, router } = await mountAuthView(LoginView, '/user/login?redirect=/favourites')
 
-    await login(wrapper)
+    await fillAndSubmit(wrapper, anais)
 
-    expect(mockPush).toHaveBeenCalledWith('/user/my-account')
+    expect(router.currentRoute.value.fullPath).toBe('/favourites')
   })
 
   it.each(['https://evil.example.com', '//evil.example.com', '/\\evil.example.com'])(
     'Ignores a redirect to another site: %s',
     async (redirect) => {
-      mockRoute.query = { redirect }
-      const wrapper = mount(AuthLogin, mockGlobalOptions())
+      const { wrapper, router } = await mountAuthView(
+        LoginView,
+        `/user/login?redirect=${encodeURIComponent(redirect)}`
+      )
 
-      await login(wrapper)
+      await fillAndSubmit(wrapper, anais)
 
-      expect(mockPush).toHaveBeenCalledWith('/')
+      expect(router.currentRoute.value.fullPath).toBe('/')
     }
   )
+
+  it('Links each input error to its field and focuses the first one', async () => {
+    const { wrapper } = await mountAuthView(LoginView, '/user/login')
+
+    await fillAndSubmit(wrapper, {})
+
+    const email = wrapper.get('#login-email')
+    expect(email.attributes('aria-invalid')).toBe('true')
+    expect(email.attributes('aria-describedby')).toBe('login-email-error')
+    expect(wrapper.get('#login-email-error').text()).toBe('Enter your email.')
+    expect(document.activeElement).toBe(email.element)
+    expect(useAuthStore().user).toBeNull()
+  })
+
+  it.each([
+    ['wrong password', { ...anais, 'login-password': 'nope' }],
+    ['unknown email', { ...anais, 'login-email': 'nobody@cuisinea.demo' }],
+  ])('Does not say which field is wrong: %s', async (_case, values) => {
+    const { wrapper } = await mountAuthView(LoginView, '/user/login')
+
+    await fillAndSubmit(wrapper, values)
+
+    expect(wrapper.get('[role="alert"]').text()).toBe('Email or password is incorrect.')
+    for (const id of ['#login-email', '#login-password']) {
+      expect(wrapper.get(id).attributes('aria-describedby')).toBe('login-error')
+    }
+    expect(useAuthStore().user).toBeNull()
+  })
+
+  it('Keeps the asked page when switching to sign up, and offers no password reset', async () => {
+    const { wrapper } = await mountAuthView(LoginView, '/user/login?redirect=/favourites')
+
+    const links = wrapper.findAll('nav[aria-label="Account"] a')
+
+    expect(links[0].attributes('aria-current')).toBe('page')
+    expect(links[1].attributes('href')).toBe('/user/register?redirect=/favourites')
+    expect(wrapper.text()).not.toMatch(/forgot/i)
+  })
 })

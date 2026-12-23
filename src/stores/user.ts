@@ -1,10 +1,21 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
-import { User } from '@/types/User'
+import type { User } from '@/types/User'
+import { authService } from '@/modules/auth/authService'
+import { userSchema, type LoginInput, type RegisterInput } from '@/modules/auth/schemas'
+
+// What the browser kept is untrusted input: an old or broken session means logged out
+function readSession(): User | null {
+  try {
+    const session = userSchema.safeParse(JSON.parse(localStorage.getItem('user') || 'null'))
+    return session.success ? session.data : null
+  } catch {
+    return null
+  }
+}
 
 export const useAuthStore = defineStore('auth', () => {
-  // State: Define user state as a User type, and initialize with data from localStorage (or null if no data exists)
-  const user = ref<User | null>(JSON.parse(localStorage.getItem('user') || 'null'))
+  const user = ref<User | null>(readSession())
 
   // Getter: Compute whether the user is authenticated
   const isAuthenticated = computed(() => !!user.value)
@@ -28,5 +39,9 @@ export const useAuthStore = defineStore('auth', () => {
     localStorage.removeItem('user')
   }
 
-  return { user, isAuthenticated, logout, setUser, saveUser }
+  const login = async (input: LoginInput) => setUser(await authService.login(input))
+
+  const register = async (input: RegisterInput) => setUser(await authService.register(input))
+
+  return { user, isAuthenticated, login, register, logout, setUser, saveUser }
 })
