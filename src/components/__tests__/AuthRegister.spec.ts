@@ -1,92 +1,67 @@
-import { describe, it, expect, jest, beforeEach } from '@jest/globals'
-import { mount, flushPromises } from '@vue/test-utils'
-import { createTestingPinia } from '@pinia/testing'
-import AuthRegister from '@/components/auth/AuthRegister.vue'
-import UserForm from '@/components/auth/UserForm.vue'
+import { describe, it, expect, beforeEach } from '@jest/globals'
+import RegisterView from '@/modules/auth/views/RegisterView.vue'
 import { useAuthStore } from '@/stores/user'
-import { userRegister } from '@/utilities/services/UserService'
-import { getFakeUser } from '@/mocks/user.mock'
+import { fillAndSubmit, mountAuthView, settle } from './auth-helpers'
 
-const mockPush = jest.fn()
-
-jest.mock('vue-router', () => ({
-  ...jest.requireActual<typeof import('vue-router')>('vue-router'),
-  useRouter: () => ({ push: mockPush }),
-}))
-
-jest.mock('@/utilities/services/UserService', () => ({
-  userRegister: jest.fn(),
-}))
-
-const formValues = {
-  username: 'newcook',
-  email: 'newcook@example.com',
-  password: 'Secret1',
-  passwordConfirmation: 'Secret1',
+const newCook = {
+  'register-name': 'Sam',
+  'register-email': 'sam@example.com',
+  'register-password': 'long enough',
 }
 
-const mockGlobalOptions = () => {
-  return {
-    global: {
-      plugins: [createTestingPinia({ createSpy: jest.fn })],
-      stubs: { UserForm: true },
-    },
-  }
-}
-
-const submitForm = async (wrapper: ReturnType<typeof mount>, valid = true) => {
-  wrapper.findComponent(UserForm).vm.$emit('submit', { values: formValues, valid })
-  await flushPromises()
-}
-
-describe('AuthRegister', () => {
+describe('RegisterView', () => {
   beforeEach(() => {
-    jest.clearAllMocks()
+    localStorage.clear()
+    document.body.innerHTML = ''
   })
 
-  it('Displays the register form', () => {
-    const wrapper = mount(AuthRegister, mockGlobalOptions())
-    expect(wrapper.findComponent(UserForm).exists()).toBeTruthy()
+  it('Creates the account, logs in and never stores the password', async () => {
+    const { wrapper, router } = await mountAuthView(RegisterView, '/user/register')
+
+    await fillAndSubmit(wrapper, newCook)
+
+    expect(useAuthStore().user?.displayName).toBe('Sam')
+    expect(router.currentRoute.value.fullPath).toBe('/')
+    expect(localStorage.getItem('user')).not.toContain('long enough')
   })
 
-  it('Registers with the username and the email, never the password', async () => {
-    jest.mocked(userRegister).mockResolvedValue(getFakeUser())
-    const wrapper = mount(AuthRegister, mockGlobalOptions())
+  it('Refuses a password shorter than 8 characters', async () => {
+    const { wrapper } = await mountAuthView(RegisterView, '/user/register')
 
-    await submitForm(wrapper)
+    await fillAndSubmit(wrapper, { ...newCook, 'register-password': '1234567' })
 
-    expect(userRegister).toHaveBeenCalledTimes(1)
-    expect(userRegister).toHaveBeenCalledWith(formValues.username, formValues.email)
+    const password = wrapper.get('#register-password')
+    expect(password.attributes('aria-describedby')).toBe(
+      'register-password-hint register-password-error'
+    )
+    expect(document.activeElement).toBe(password.element)
+    expect(useAuthStore().user).toBeNull()
   })
 
-  it('Saves the new user and goes to the home page', async () => {
-    const user = getFakeUser()
-    jest.mocked(userRegister).mockResolvedValue(user)
-    const wrapper = mount(AuthRegister, mockGlobalOptions())
-    const authStore = useAuthStore()
+  it('Shows a taken email on the email field, until it is corrected', async () => {
+    const { wrapper } = await mountAuthView(RegisterView, '/user/register')
 
-    await submitForm(wrapper)
+    await fillAndSubmit(wrapper, { ...newCook, 'register-email': 'Anais@cuisinea.demo' })
 
-    expect(authStore.setUser).toHaveBeenCalledWith(user)
-    expect(mockPush).toHaveBeenCalledWith('/')
+    const email = wrapper.get('#register-email')
+    expect(wrapper.get('#register-email-error').text()).toBe(
+      'An account already exists for this email.'
+    )
+    expect(email.attributes('aria-describedby')).toBe('register-email-error')
+    expect(document.activeElement).toBe(email.element)
+
+    await email.setValue('sam@example.com')
+    await settle()
+
+    expect(wrapper.find('#register-email-error').exists()).toBe(false)
   })
 
-  it('Does not register when the form is not valid', async () => {
-    const wrapper = mount(AuthRegister, mockGlobalOptions())
+  it('Shows no error while the user types for the first time', async () => {
+    const { wrapper } = await mountAuthView(RegisterView, '/user/register')
 
-    await submitForm(wrapper, false)
+    await wrapper.get('#register-email').setValue('sam@')
+    await settle()
 
-    expect(userRegister).not.toHaveBeenCalled()
-    expect(mockPush).not.toHaveBeenCalled()
-  })
-
-  it('Displays the error when the registration fails', async () => {
-    jest.mocked(userRegister).mockRejectedValue(new Error('Register failed: already exist'))
-    const wrapper = mount(AuthRegister, mockGlobalOptions())
-
-    await submitForm(wrapper)
-
-    expect(wrapper.findComponent(UserForm).props('apiError')).toBe('Register failed: already exist')
-    expect(mockPush).not.toHaveBeenCalled()
+    expect(wrapper.find('[role="alert"]').exists()).toBe(false)
   })
 })

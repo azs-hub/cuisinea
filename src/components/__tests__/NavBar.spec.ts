@@ -11,7 +11,7 @@ afterEach(() => {
   document.body.innerHTML = ''
 })
 
-async function mountNavBar(user: { username: string } | null) {
+async function mountNavBar(user: { displayName: string } | null) {
   router.push('/')
   await router.isReady()
   wrapper = mount(NavBar, {
@@ -37,7 +37,7 @@ describe('NavBar', () => {
   })
 
   it('Offers a logged in user their pages and the account menu instead', async () => {
-    const view = await mountNavBar({ username: 'Anna Smith' })
+    const view = await mountNavBar({ displayName: 'Anna Smith' })
 
     expect(navLinks(view)).toEqual([
       ['Recipes', '/recipes'],
@@ -51,7 +51,7 @@ describe('NavBar', () => {
   })
 
   it('Asks to log out from the account menu, without doing it itself', async () => {
-    const view = await mountNavBar({ username: 'anna' })
+    const view = await mountNavBar({ displayName: 'anna' })
     await view.get('[data-testid="navbar-account-btn"]').trigger('keydown', { key: 'Enter' })
     await flushPromises()
 

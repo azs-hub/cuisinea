@@ -37,7 +37,7 @@ const apiError = ref<string | undefined>(undefined)
 const userData = reactive({
   id: authStore.user?.id || '',
   token: authStore.user?.token || '',
-  username: authStore.user?.username || '',
+  username: authStore.user?.displayName || '',
   email: authStore.user?.email || '',
   password: '',
   passwordConfirmation: '',
@@ -81,7 +81,7 @@ const onFormSubmit = async ({ values, valid }: { values: FormValues; valid: bool
       const user: User = {
         id: userData.id,
         token: userData.token,
-        username: values.username,
+        displayName: values.username,
         email: values.email,
         password: values.password,
       }

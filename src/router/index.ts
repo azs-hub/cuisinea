@@ -1,4 +1,9 @@
-import { createRouter, createWebHistory, type RouteLocationNormalized } from 'vue-router'
+import {
+  createRouter,
+  createWebHistory,
+  type RouteLocationNormalized,
+  type RouteRecordRaw,
+} from 'vue-router'
 import { useAuthStore } from '@/stores/user'
 import HomeView from '../views/HomeView.vue'
 const RecipeView = () => import('@/modules/recipes/views/RecipeView.vue')
@@ -6,11 +11,12 @@ const RecipesCategoryView = () => import('@/modules/recipes/views/RecipesCategor
 const DesignSystemView = () => import('@/modules/design-system/DesignSystemView.vue')
 const FavouritesView = () => import('../views/FavouritesView.vue')
 const AuthView = () => import('../views/AuthView.vue')
-const AuthLogin = () => import('@/components/auth/AuthLogin.vue')
-const AuthRegister = () => import('@/components/auth/AuthRegister.vue')
+const MyRecipesView = () => import('../views/MyRecipesView.vue')
+const LoginView = () => import('@/modules/auth/views/LoginView.vue')
+const RegisterView = () => import('@/modules/auth/views/RegisterView.vue')
 const UserAccount = () => import('@/components/auth/UserAccount.vue')
 
-const routes = [
+const routes: RouteRecordRaw[] = [
   {
     path: '/',
     name: 'home',
@@ -45,26 +51,24 @@ const routes = [
     component: FavouritesView,
     meta: { requiresAuth: true },
   },
+  // Full screen pages, without the NavBar and the footer
+  {
+    path: '/user/login',
+    name: 'login',
+    component: LoginView,
+    meta: { bare: true },
+  },
+  {
+    path: '/user/register',
+    name: 'register',
+    component: RegisterView,
+    meta: { bare: true },
+  },
   {
     path: '/user',
     name: 'auth',
     component: AuthView,
     children: [
-      {
-        path: 'login',
-        name: 'login',
-        component: AuthLogin,
-      },
-      {
-        path: 'register',
-        name: 'register',
-        component: AuthRegister,
-      },
-      {
-        path: 'forgotten-password',
-        name: 'forgotten-password',
-        component: AuthLogin,
-      },
       {
         path: 'my-account',
         name: 'my-account',
@@ -74,7 +78,7 @@ const routes = [
       {
         path: 'my-recipes',
         name: 'my-recipes',
-        component: AuthLogin,
+        component: MyRecipesView,
         meta: { requiresAuth: true },
       },
     ],

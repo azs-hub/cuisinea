@@ -14,7 +14,7 @@ import { getInitials } from '@/utilities/helpers/stringUtils'
 import type { User } from '@/types/User'
 
 // Presentational on purpose: it does not know where the session comes from, the layout does
-const props = defineProps<{ user: Pick<User, 'username'> | null }>()
+const props = defineProps<{ user: Pick<User, 'displayName'> | null }>()
 const emit = defineEmits<{ logout: [] }>()
 
 const links = computed(() => [
@@ -73,13 +73,13 @@ const linkClass =
         <Button
           variant="outline"
           class="pr-3 pl-1"
-          :aria-label="`Account menu for ${props.user.username}`"
+          :aria-label="`Account menu for ${props.user.displayName}`"
           data-testid="navbar-account-btn"
         >
           <span
             aria-hidden="true"
             class="flex size-control-sm items-center justify-center rounded-full bg-ink text-sm text-cream"
-            >{{ getInitials(props.user.username) }}</span
+            >{{ getInitials(props.user.displayName) }}</span
           >
           <ChevronDown
             class="size-4"
