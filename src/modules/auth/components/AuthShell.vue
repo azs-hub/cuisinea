@@ -55,7 +55,9 @@ const links = computed(() =>
       </div>
     </main>
     <aside class="flex min-h-80 flex-[1_1_480px] items-center justify-center bg-tint-pink p-12">
-      <p class="max-w-120 text-center font-display text-4xl leading-snug font-extrabold md:text-6xl md:leading-snug">
+      <p
+        class="max-w-120 text-center font-display text-4xl leading-snug font-extrabold md:text-6xl md:leading-snug"
+      >
         Your recipes,
         <em class="text-accent underline decoration-wavy underline-offset-8">wherever</em> you cook.
       </p>
