@@ -1,4 +1,4 @@
-import { AuthError, type AuthService } from '@/modules/auth/authService'
+import { AuthError, type AuthService } from '@/modules/auth/authContract'
 import { DEMO_ACCOUNTS } from './demoAccounts'
 
 // Accounts live in memory only: no password is ever written to the browser storage

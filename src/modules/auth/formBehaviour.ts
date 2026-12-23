@@ -1,9 +1,8 @@
 import { nextTick } from 'vue'
 
-// Errors wait for the first submit, then follow the typing so that the user sees them go away
+// Errors wait for a submit. An invalid field is then revalidated as the user types, until it is valid
 export const revalidateOnceInvalid = (state: { errors: string[] }) => ({
   validateOnModelUpdate: state.errors.length > 0,
-  validateOnBlur: false,
 })
 
 export async function focusFirstInvalid(form: HTMLFormElement | null) {
