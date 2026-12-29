@@ -17,18 +17,18 @@
       </h3>
       <img
         :src="recipe.image"
-        alt="post-thumb"
+        :alt="recipe.name"
       />
 
       <div>
         <TagRecipe :tags="recipe.tags" />
         <p class="card-recipe__description">{{ recipe.shortDescription }}</p>
-        <RouterLink
+        <PvButton
+          as="router-link"
           :to="{ name: 'recipe', params: { id: recipe.id } }"
+          label="MAKE IT"
           data-testid="card-recipe-btn-link"
-        >
-          <PvButton label="MAKE IT"
-        /></RouterLink>
+        />
       </div>
     </article>
   </div>

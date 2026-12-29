@@ -37,20 +37,18 @@
       <PvPanel v-else>
         <p data-testid="latest-recipes-no-recipes">{{ noRecipesAvailableLabel }}</p>
 
-        <RouterLink
+        <PvButton
           v-if="recipesStore.getSelectedCategory?.id"
+          as="router-link"
           :to="{
             name: 'recipesCategory',
             params: { categoryId: recipesStore.getSelectedCategory?.id },
           }"
           class="btn btn-primary"
+          :label="noRecipesAvailableButtonLabel"
+          link
           data-testid="latest-recipes-category-page-btn"
-        >
-          <PvButton
-            :label="noRecipesAvailableButtonLabel"
-            link
-          />
-        </RouterLink>
+        />
       </PvPanel>
     </div>
   </div>

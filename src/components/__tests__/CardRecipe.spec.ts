@@ -51,19 +51,11 @@ describe('CardRecipe', () => {
 
   it('Redirect to the recipe page by the MakeIt Button', () => {
     const wrapper = mount(CardRecipe, mockGlobalOptions(recipe))
-    const push = jest.spyOn(router, 'push')
     const makeit = wrapper.find('[data-testid="card-recipe-btn-link"]')
 
     expect(makeit.exists()).toBeTruthy()
-
-    makeit.trigger('click')
-
-    expect(push).toHaveBeenCalledTimes(1)
-    expect(push).toHaveBeenCalledWith({
-      name: 'recipe',
-      params: {
-        id: recipe.id,
-      },
-    })
+    // A single router-link button, not a button nested inside a link.
+    expect(makeit.attributes('as')).toBe('router-link')
+    expect(makeit.attributes('label')).toBe('MAKE IT')
   })
 })

@@ -8,6 +8,7 @@
         <RouterLink to="/">
           <img
             src="@/assets/logo.jpg"
+            alt="Cuisinea"
             width="250"
           />
         </RouterLink>
@@ -38,22 +39,21 @@
 
       <template #end>
         <div class="flex items-center gap-2">
-          <router-link
-            to="/user/login"
+          <PvButton
             v-if="!authStore.isAuthenticated"
-          >
-            <PvButton
-              label="Login"
-              rounded
-              data-testid="navbar-login-btn"
-            />
-          </router-link>
+            as="router-link"
+            to="/user/login"
+            label="Login"
+            rounded
+            data-testid="navbar-login-btn"
+          />
           <div v-else>
             <PvButton
               type="button"
               @click="menuToggle"
               aria-haspopup="true"
               aria-controls="overlay_menu"
+              aria-label="Open account menu"
               variant="text"
               data-testid="navbar-account-btn"
             >

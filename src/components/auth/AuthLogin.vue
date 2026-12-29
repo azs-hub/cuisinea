@@ -69,12 +69,12 @@
       </PvForm>
       <div class="login-register">
         <p>or</p>
-        <RouterLink
+        <PvButton
+          as="router-link"
           :to="{ name: 'register' }"
+          label="Register"
           data-testid="login-register-btn"
-        >
-          <PvButton label="Register"
-        /></RouterLink>
+        />
       </div>
 
       <!-- Forgot Password Link -->

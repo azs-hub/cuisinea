@@ -22,7 +22,7 @@
             <div class="mb-4">
               <img
                 :src="recipe?.image"
-                alt="post-thumb"
+                :alt="recipe?.name ?? ''"
               />
             </div>
             <div class="recipe-card__primary">
@@ -47,7 +47,7 @@
               />
             </div>
 
-            <h3 class="recipe-card__title">Ingredients</h3>
+            <h2 class="recipe-card__title">Ingredients</h2>
             <div class="grid gap-4 grid-cols-5">
               <PvCard
                 v-for="ingredient in recipe?.ingredients"
@@ -69,22 +69,22 @@
               </PvCard>
             </div>
 
-            <h3 class="recipe-card__title">Steps</h3>
+            <h2 class="recipe-card__title">Steps</h2>
 
             <div
               class="block my-4"
               v-for="(step, index) in recipe?.steps"
               :key="step.id"
             >
-              <h4 class="recipe-card__step-title">{{ `Step ${index + 1}` }}</h4>
+              <h3 class="recipe-card__step-title">{{ `Step ${index + 1}` }}</h3>
               <p>{{ step.description }}</p>
             </div>
 
             <hr />
-            <h3 class="recipe-card__title">
+            <h2 class="recipe-card__title">
               <i class="pi pi-sparkle"></i>
               Note from the author
-            </h3>
+            </h2>
 
             <p class="text-center">{{ recipe?.note }}</p>
             <hr class="my-10" />

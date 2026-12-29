@@ -18,14 +18,13 @@
         </div>
         <div class="mb-4 font-medium">{{ slotProps.data.name }}</div>
         <div class="flex justify-between items-center">
-          <RouterLink
+          <PvButton
+            as="router-link"
             :to="{ name: 'recipe', params: { id: slotProps.data.id } }"
+            label="MAKE IT"
+            link
             data-testid="card-recipe-btn-link"
-          >
-            <PvButton
-              label="MAKE IT"
-              link
-          /></RouterLink>
+          />
         </div>
       </div>
     </template>
