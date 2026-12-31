@@ -26,3 +26,8 @@ coverage
 *.sw?
 
 *.tsbuildinfo
+
+# Private AI notes
+/AGENTS.md
+/CLAUDE.md
+/docs/learning.md
