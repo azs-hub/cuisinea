@@ -49,7 +49,6 @@ const MyPreset = definePreset(Lara, {
 })
 
 app.use(createPinia())
-app.use(router)
 app.use(PrimeVue, {
   theme: {
     preset: MyPreset,
@@ -79,4 +78,20 @@ app.directive('ripple', Ripple)
 app.use(ToastService)
 
 // Waits for the first route so that a page without layout does not flash the NavBar
-router.isReady().then(() => app.mount('#app'))
+// router.isReady().then(() => app.mount('#app'))
+
+async function bootstrap() {
+  try {
+    const { worker } = await import('./mocks/server/browser')
+    await worker.start({ onUnhandledRequest: 'bypass' })
+  } catch (error) {
+    console.error('Mock server failed to start', error)
+  }
+
+  app.use(router)
+  // Waits for the first route so that a page without layout does not flash the NavBar
+  await router.isReady()
+  app.mount('#app')
+}
+
+bootstrap()
